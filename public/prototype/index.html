@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نمونه تعاملی | بالین</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/his.css">
+    <script defer src="./prototype.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">رفتن به سناریو</a>
+<div class="shell">
+    <aside class="rail">
+        <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span><span><strong>بالین</strong><small>نمونه تعاملی سامانه</small></span></a>
+        <span class="rail-label">نقش‌های سناریو</span>
+        <nav class="prototype-nav" aria-label="نقش‌ها">
+            <button type="button" class="nav-link" data-go="reception" aria-current="page">پذیرش</button>
+            <button type="button" class="nav-link" data-go="doctor" disabled>پزشک</button>
+            <button type="button" class="nav-link" data-go="lab" disabled>کارشناس آزمایشگاه</button>
+            <button type="button" class="nav-link" data-go="reviewer" disabled>تأییدکننده آزمایش</button>
+            <button type="button" class="nav-link" data-go="billing" disabled>امور مالی</button>
+        </nav>
+    </aside>
+    <div>
+        <header class="topbar"><div class="topbar-inner">
+            <span class="badge green"><span class="status-dot"></span> نمونه آموزشی · داده ساختگی</span>
+            <button type="button" class="button outline sm" id="restart">شروع دوباره سناریو</button>
+        </div></header>
+        <main class="content" id="main">
+            <div class="hero">
+                <div><h1>از پذیرش تا ترخیص</h1><p>برای شروع، بیمار را با کد ملی <bdi class="id-text">0000000101</bdi> یا شماره <bdi class="id-text">HIS-000001</bdi> پیدا کنید.</p></div>
+            </div>
+            <div class="columns">
+                <div class="stack">
+                    <p class="alert success" role="status" id="notice" hidden></p>
+                    <section class="panel panel-highlight" data-stage="reception">
+                        <div class="panel-head"><div><h2 tabindex="-1">جست‌وجو و پذیرش بیمار</h2><p>داستان US-01</p></div></div>
+                        <div class="panel-body stack">
+                            <form id="search" class="dashboard-search">
+                                <label class="field"><span>کد ملی یا شماره پرونده</span><input name="identifier" dir="ltr" value="0000000101" required></label>
+                                <button class="button primary" type="submit">جست‌وجوی بیمار</button>
+                            </form>
+                            <p id="search-response" class="muted" role="status"></p>
+                            <form id="register" class="stack" hidden>
+                                <div class="field-grid">
+                                    <label class="field"><span>نام و نام خانوادگی</span><input name="name" maxlength="80" required></label>
+                                    <label class="field"><span>تاریخ تولد · میلادی</span><input name="birth" dir="ltr" type="date" required></label>
+                                    <label class="field"><span>کد ملی</span><input name="identity" dir="ltr" inputmode="numeric" pattern="[0-9]{10}" required></label>
+                                </div>
+                                <div><button class="button" type="submit">ثبت پرونده نمونه</button></div>
+                            </form>
+                            <form id="admit" class="stack" hidden>
+                                <div class="field-grid">
+                                    <label class="field"><span>نوع مراجعه</span><select name="visit"><option>بستری</option></select></label>
+                                    <label class="field"><span>تخت بخش داخلی</span><select name="bed" required>
+                                        <option value="">انتخاب تخت</option><option disabled>A-01 · اشغال</option>
+                                        <option value="A-03">A-03 · آزاد</option><option value="A-04">A-04 · آزاد</option>
+                                    </select></label>
+                                </div>
+                                <div class="cluster"><span class="small muted">پزشک مسئول · دکتر سارا احمدی</span><button class="button primary" type="submit">ثبت مراجعه</button></div>
+                            </form>
+                            <div><button class="button" type="button" data-go="doctor" hidden>ادامه در نقش پزشک</button></div>
+                        </div>
+                    </section>
+
+                    <section class="panel panel-highlight" data-stage="doctor" hidden>
+                        <div class="panel-head"><div><h2 tabindex="-1">پرونده بالینی</h2><p>داستان US-02</p></div><bdi class="id-text" data-record></bdi></div>
+                        <div class="panel-body stack">
+                            <div class="cluster"><strong data-patient></strong><span class="badge green">بخش داخلی</span><bdi class="id-text" data-bed></bdi></div>
+                            <div class="alert warning" id="prototype-allergy">حساسیت دارویی ثبت‌شده در سناریوی آموزشی</div>
+                            <form id="order" class="stack">
+                                <label class="field"><span>خدمت آزمایشگاهی</span><select name="test"><option>آزمایش خون (CBC)</option><option>آزمایش نمونه دوم</option></select></label>
+                                <label class="field"><span>شرح دستور</span><input name="note" value="دستور نمونه آموزشی" maxlength="100"></label>
+                                <div><button class="button primary" type="submit">ثبت دستور آزمایش</button></div>
+                            </form>
+                            <div id="doctor-order" class="compact-stack" hidden>
+                                <div class="cluster"><strong data-test></strong><bdi class="id-text">ORD-00001</bdi><span class="badge blue" id="doctor-status"></span></div>
+                                <p id="doctor-result" class="result-text preserve-lines" hidden></p>
+                            </div>
+                            <div class="cluster">
+                                <button class="button" type="button" data-go="lab" hidden>ادامه در آزمایشگاه</button>
+                                <button class="button" type="button" data-go="billing" hidden>مشاهده صورتحساب در نقش مالی</button>
+                            </div>
+                            <form id="discharge" class="stack" hidden>
+                                <label class="field"><span>خلاصه ترخیص و پیگیری</span><textarea name="summary" required minlength="8">خلاصه پیگیری برای سناریوی آموزشی ثبت شد.</textarea></label>
+                                <div><button class="button primary" type="submit">ترخیص و آزادسازی تخت</button></div>
+                            </form>
+                            <div id="discharge-document" class="compact-stack" hidden>
+                                <h3>خلاصه ترخیص ثبت‌شده</h3><div class="result-text preserve-lines" id="discharge-summary"></div>
+                                <div><button class="button outline sm" type="button" id="print-prototype">چاپ سناریو</button></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel panel-highlight" data-stage="lab" hidden>
+                        <div class="panel-head"><div><h2 tabindex="-1">ثبت نتیجه آزمایش</h2><p>داستان US-03</p></div><bdi class="id-text">ORD-00001</bdi></div>
+                        <div class="panel-body stack">
+                            <div class="cluster"><strong data-test></strong><span data-patient></span><bdi class="id-text" data-record></bdi></div>
+                            <form id="draft" class="stack">
+                                <div class="field-grid">
+                                    <label class="field"><span>شناسه یکتای نمونه</span><input name="sample" dir="ltr" value="SAMPLE-101" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9\-]*" required></label>
+                                    <label class="field"><span>اولویت آزمایش</span><select name="priority"><option>عادی</option><option>فوری</option></select></label>
+                                </div>
+                                <label class="field"><span>متن نتیجه</span><textarea name="result" required maxlength="2000">نتیجه ساختگی برای تمرین مرحله تأیید.</textarea></label>
+                                <div><button class="button primary" type="submit">ذخیره پیش‌نویس</button></div>
+                            </form>
+                            <p class="muted" id="lab-completed" hidden>نتیجه نهایی منتشر شد.</p>
+                            <div><button class="button" type="button" data-go="reviewer" hidden>ادامه در نقش تأییدکننده</button></div>
+                        </div>
+                    </section>
+
+                    <section class="panel panel-highlight" data-stage="reviewer" hidden>
+                        <div class="panel-head"><div><h2 tabindex="-1">بازبینی و انتشار</h2><p>دسترسی انتشار نتیجه</p></div><span class="badge amber" id="review-status">پیش‌نویس</span></div>
+                        <div class="panel-body stack">
+                            <dl class="info-list">
+                                <div><dt>سفارش</dt><dd data-test></dd></div>
+                                <div><dt>نمونه</dt><dd><bdi class="id-text" id="sample-code"></bdi></dd></div>
+                                <div><dt>اولویت</dt><dd id="sample-priority"></dd></div>
+                            </dl>
+                            <div class="result-text preserve-lines" id="lab-result"></div>
+                            <div class="cluster">
+                                <button class="button primary" type="button" id="publish">تأیید و انتشار نتیجه</button>
+                                <button class="button" type="button" data-go="doctor">مشاهده پرونده در نقش پزشک</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel panel-highlight" data-stage="billing" hidden>
+                        <div class="panel-head"><h2 tabindex="-1">صورتحساب بیمار</h2><span class="badge blue" data-patient></span></div>
+                        <div class="panel-body stack">
+                            <dl class="info-list">
+                                <div><dt>هزینه پذیرش</dt><dd>۲۵۰٬۰۰۰ ریال</dd></div>
+                                <div><dt data-test></dt><dd id="test-price"></dd></div>
+                                <div><dt>پرداخت‌شده</dt><dd id="paid"></dd></div>
+                                <div><dt>مانده</dt><dd id="balance"></dd></div>
+                            </dl>
+                            <form id="pay" class="dashboard-search">
+                                <label class="field"><span>مبلغ پرداخت · ریال</span><input type="number" dir="ltr" name="amount" min="1" required></label>
+                                <button class="button primary" type="submit">ثبت پرداخت</button>
+                            </form>
+                            <div><button type="button" class="button" data-go="doctor">بازگشت به پزشک برای ترخیص</button></div>
+                        </div>
+                    </section>
+                </div>
+                <aside class="panel">
+                    <div class="panel-head"><h2>وضعیت پرونده</h2></div>
+                    <div class="panel-body stack">
+                        <dl class="info-list">
+                            <div><dt>بیمار</dt><dd data-patient>—</dd></div>
+                            <div><dt>شماره پرونده</dt><dd><bdi class="id-text" data-record>—</bdi></dd></div>
+                            <div><dt>مراجعه</dt><dd id="visit-status">در انتظار پذیرش</dd></div>
+                            <div><dt>تخت</dt><dd><bdi class="id-text" data-bed>—</bdi></dd></div>
+                            <div><dt>آزمایش</dt><dd id="order-status">ثبت نشده</dd></div>
+                        </dl>
+                        <p class="small muted">این نمونه آفلاین است و وضعیت آن با تازه‌سازی صفحه به ابتدا برمی‌گردد.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</div>
+<noscript><p class="alert error">برای اجرای نمونه تعاملی، JavaScript مرورگر را فعال کنید.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: his-lab
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${HIS_HTTP_PORT:-8080}:80"
+      - "127.0.0.1:${HIS_HTTPS_PORT:-8443}:443"
+    environment:
+      APP_NAME: HIS
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_LOCALE: fa
+      LOG_CHANNEL: stderr
+      DB_DATABASE: /var/lib/his/his.sqlite
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: 60
+      SESSION_ENCRYPT: "true"
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    volumes:
+      - his-data:/var/lib/his
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1/up"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  his-data:
