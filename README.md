@@ -2,7 +2,7 @@
 
 Balin is a Persian, right-to-left HIS for the Software Engineering Lab group project. It follows one patient record from reception to discharge, with separate workspaces for clinical staff, service departments, finance and administration.
 
-[PRD PDF](output/pdf/HIS-PRD-fa.pdf) · [Interactive prototype](public/prototype/index.html) · [Architecture and defense guide](docs/ARCHITECTURE-fa.md)
+[PRD PDF](output/pdf/HIS-PRD-fa.pdf) · [Prototype PDF](output/pdf/HIS-Prototype-fa.pdf) · [Interactive prototype](public/prototype/index.html) · [Architecture PDF](output/pdf/ARCHITECTURE-fa.pdf) · [Oral defense PDF](output/pdf/HIS-Defense-fa.pdf)
 
 ![Persian reception dashboard with sample admissions and bed occupancy](docs/preview-dashboard.png)
 
@@ -51,7 +51,9 @@ The preloaded visit for `HIS-000001` also has imaging, pharmacy and lab work in 
 
 - [PRD source](docs/PRD-fa.md) connects US-01 through US-03 and the broader requirements to acceptance criteria and classroom scope. The original course briefs are included alongside the source.
 - [Offline prototype](public/prototype/index.html) opens directly in a browser. Start with Patient Search, then use the role links as the visit progresses. The same prototype is also served at [localhost:8080/prototype/index.html](http://localhost:8080/prototype/index.html).
-- [Defense guide](docs/ARCHITECTURE-fa.md) explains the stack, component communication, data relationships and the reasons for the integrity rules.
+- [Prototype document](output/pdf/HIS-Prototype-fa.pdf) follows a synthetic patient from reception to discharge, with clickable screen transitions and a checklist for US-01 through US-03. The [editable Word version](docs/HIS-Prototype-fa.docx) includes the same screens and acceptance criteria.
+- [Architecture guide](output/pdf/ARCHITECTURE-fa.pdf) shows the request flow, data model, and implementation choices. Its [Markdown source](docs/ARCHITECTURE-fa.md) includes both Mermaid diagrams.
+- [Team defense guide](output/pdf/HIS-Defense-fa.pdf) follows a lab order from the doctor's form to the invoice, links to the relevant code, and includes a six-minute demo and practice questions in Persian.
 - `routes/web.php` maps each staff operation to a controller. `app/Policies` governs access to visits and order results. `app/Services` holds the rules shared by billing and order completion. Migrations define the SQLite schema, and Blade templates render the role workspaces.
 
 ## Test or edit locally
